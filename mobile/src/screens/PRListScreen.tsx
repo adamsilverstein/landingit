@@ -23,7 +23,10 @@ import { PRListItem } from '../components/PRListItem';
 import { FilterBar } from '../components/FilterBar';
 import { LabelFilterModal } from '../components/LabelFilterModal';
 import { AutoHidingHeader } from '../components/AutoHidingHeader';
-import { useAutoHidingHeader } from '../hooks/useAutoHidingHeader';
+import {
+  AUTO_HIDE_HEADER_ENABLED,
+  useAutoHidingHeader,
+} from '../hooks/useAutoHidingHeader';
 import type { DashboardStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<DashboardStackParamList, 'PRList'>;
@@ -132,11 +135,13 @@ export function PRListScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <AutoHidingHeader
-        title="Pull Requests"
-        translateY={translateY}
-        statusBarHeight={statusBarHeight}
-      />
+      {AUTO_HIDE_HEADER_ENABLED && (
+        <AutoHidingHeader
+          title="Pull Requests"
+          translateY={translateY}
+          statusBarHeight={statusBarHeight}
+        />
+      )}
 
       <Animated.View
         style={[

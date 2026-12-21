@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { Animated } from 'react-native';
+import { Animated, Platform } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -13,6 +13,9 @@ export const NAV_BAR_HEIGHT = 44;
 // flickering when the user isn't actually intending to scroll.
 const SCROLL_THRESHOLD = 6;
 
+// Scoped to iOS and mobile web (#148). Android keeps the native stack header.
+export const AUTO_HIDE_HEADER_ENABLED = Platform.OS !== 'android';
+
 /**
  * Drives the auto-hiding nav bar: shows when the user scrolls up, hides when
  * scrolling down past a small threshold, and always shows when near the top.
@@ -25,8 +28,8 @@ export function useAutoHidingHeader() {
   const insets = useSafeAreaInsets();
 
   // Status-bar inset stays visible; only the nav bar slides offscreen.
-  const navBarHeight = NAV_BAR_HEIGHT;
-  const statusBarHeight = insets.top;
+  const navBarHeight = AUTO_HIDE_HEADER_ENABLED ? NAV_BAR_HEIGHT : 0;
+  const statusBarHeight = AUTO_HIDE_HEADER_ENABLED ? insets.top : 0;
 
   const translateY = useRef(new Animated.Value(0)).current;
   const prevScrollY = useRef(0);
@@ -34,6 +37,9 @@ export function useAutoHidingHeader() {
 
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (!AUTO_HIDE_HEADER_ENABLED) {
+        return;
+      }
       const y = e.nativeEvent.contentOffset.y;
       const delta = y - prevScrollY.current;
       prevScrollY.current = y;

@@ -18,6 +18,7 @@ import { PRDetailScreen } from './src/screens/PRDetailScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { NotificationsScreen } from './src/screens/NotificationsScreen';
 import { NotificationRulesScreen } from './src/screens/NotificationRulesScreen';
+import { AUTO_HIDE_HEADER_ENABLED } from './src/hooks/useAutoHidingHeader';
 import type {
   DashboardStackParamList,
   NotificationsStackParamList,
@@ -52,7 +53,7 @@ function DashboardNavigator() {
       <DashboardStack.Screen
         name="PRList"
         component={PRListScreen}
-        options={{ title: 'Pull Requests', headerShown: false }}
+        options={{ title: 'Pull Requests', headerShown: !AUTO_HIDE_HEADER_ENABLED }}
       />
       <DashboardStack.Screen
         name="PRDetail"
@@ -75,7 +76,7 @@ function NotificationsNavigator() {
       <NotificationsStack.Screen
         name="Notifications"
         component={NotificationsScreen}
-        options={{ title: 'Notifications', headerShown: false }}
+        options={{ title: 'Notifications', headerShown: !AUTO_HIDE_HEADER_ENABLED }}
       />
       <NotificationsStack.Screen
         name="NotificationRules"

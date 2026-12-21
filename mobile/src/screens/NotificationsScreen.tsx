@@ -22,7 +22,10 @@ import { timeAgo } from '../../../shared/utils/timeAgo.js';
 import { useApp } from '../context/AppContext';
 import { useNotificationsContext } from '../context/NotificationsContext';
 import { AutoHidingHeader } from '../components/AutoHidingHeader';
-import { useAutoHidingHeader } from '../hooks/useAutoHidingHeader';
+import {
+  AUTO_HIDE_HEADER_ENABLED,
+  useAutoHidingHeader,
+} from '../hooks/useAutoHidingHeader';
 import type { NotificationsStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<NotificationsStackParamList, 'Notifications'>;
@@ -155,11 +158,13 @@ export function NotificationsScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <AutoHidingHeader
-        title="Notifications"
-        translateY={translateY}
-        statusBarHeight={statusBarHeight}
-      />
+      {AUTO_HIDE_HEADER_ENABLED && (
+        <AutoHidingHeader
+          title="Notifications"
+          translateY={translateY}
+          statusBarHeight={statusBarHeight}
+        />
+      )}
 
       <Animated.View
         style={[
