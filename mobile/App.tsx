@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -17,6 +18,7 @@ import { PRDetailScreen } from './src/screens/PRDetailScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { NotificationsScreen } from './src/screens/NotificationsScreen';
 import { NotificationRulesScreen } from './src/screens/NotificationRulesScreen';
+import { AUTO_HIDE_HEADER_ENABLED } from './src/hooks/useAutoHidingHeader';
 import type {
   DashboardStackParamList,
   NotificationsStackParamList,
@@ -51,7 +53,7 @@ function DashboardNavigator() {
       <DashboardStack.Screen
         name="PRList"
         component={PRListScreen}
-        options={{ title: 'Pull Requests' }}
+        options={{ title: 'Pull Requests', headerShown: !AUTO_HIDE_HEADER_ENABLED }}
       />
       <DashboardStack.Screen
         name="PRDetail"
@@ -74,7 +76,7 @@ function NotificationsNavigator() {
       <NotificationsStack.Screen
         name="Notifications"
         component={NotificationsScreen}
-        options={{ title: 'Notifications' }}
+        options={{ title: 'Notifications', headerShown: !AUTO_HIDE_HEADER_ENABLED }}
       />
       <NotificationsStack.Screen
         name="NotificationRules"
@@ -183,15 +185,17 @@ function MainApp() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <ConfigProvider>
-        <BadgeProvider>
-          <NotificationsProvider>
-            <MainApp />
-          </NotificationsProvider>
-        </BadgeProvider>
-      </ConfigProvider>
-    </AppProvider>
+    <SafeAreaProvider>
+      <AppProvider>
+        <ConfigProvider>
+          <BadgeProvider>
+            <NotificationsProvider>
+              <MainApp />
+            </NotificationsProvider>
+          </BadgeProvider>
+        </ConfigProvider>
+      </AppProvider>
+    </SafeAreaProvider>
   );
 }
 
