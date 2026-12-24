@@ -195,7 +195,7 @@ Users receive the update next time they open the app. No App Store review requir
 
 This repo includes a GitHub Actions workflow (`.github/workflows/build-ios.yml`) that automatically:
 
-1. **On push to `main`** (affecting `mobile/` or `shared/`): Builds an iOS preview for internal testing
+1. **On push to `main`** (affecting `mobile/` or `shared/`): Builds an iOS preview for internal testing. It can also be started by hand from the Actions tab with "Run workflow", which only ever builds a preview
 2. **On version tag** (`v*-ios`): Builds and submits to App Store
 
 ### Setup for CI
