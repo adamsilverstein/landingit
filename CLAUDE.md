@@ -89,5 +89,5 @@ npm run electron:build # Package macOS .dmg
 ## CI/CD
 
 - `.github/workflows/build-desktop.yml` — Builds Electron apps on version tags (`v*`)
-- `.github/workflows/build-ios.yml` — Builds iOS preview on push to main, submits to App Store on `v*-ios` tags
+- `.github/workflows/build-ios.yml` — Builds iOS preview on push to main or a manual run, submits to App Store on `v*-ios` tags
 - See `mobile/APP_STORE.md` for the full App Store submission guide
