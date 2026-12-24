@@ -65,6 +65,7 @@ export function NotificationsScreen({ navigation }: Props) {
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [unreadOnly, setUnreadOnly] = useState(true);
+  const [bulkBarHeight, setBulkBarHeight] = useState(0);
   const {
     translateY,
     statusBarHeight,
@@ -223,7 +224,11 @@ export function NotificationsScreen({ navigation }: Props) {
           keyExtractor={(m) => m.notification.id}
           onScroll={onScroll}
           scrollEventThrottle={16}
-          contentContainerStyle={{ paddingBottom: navBarHeight }}
+          contentContainerStyle={{
+            // The bulk bar overlays the list, so keep the last rows reachable.
+            paddingBottom:
+              navBarHeight + (selectedIds.size > 0 ? bulkBarHeight : 0),
+          }}
           refreshControl={
             <RefreshControl
               refreshing={loading}
@@ -249,7 +254,10 @@ export function NotificationsScreen({ navigation }: Props) {
       </Animated.View>
 
       {selectedIds.size > 0 && (
-        <View style={styles.bulkBar}>
+        <View
+          style={styles.bulkBar}
+          onLayout={(e) => setBulkBarHeight(e.nativeEvent.layout.height)}
+        >
           <Text style={styles.bulkCount}>{selectedIds.size} selected</Text>
           <View style={styles.bulkActions}>
             <TouchableOpacity onPress={clearSelection}>
